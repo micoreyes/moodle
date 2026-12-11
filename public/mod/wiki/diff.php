@@ -39,7 +39,7 @@ require_once($CFG->dirroot . '/mod/wiki/pagelib.php');
 
 require_once($CFG->dirroot . '/mod/wiki/diff/difflib.php');
 
-$pageid = required_param('pageid', PARAM_TEXT);
+$pageid = required_param('pageid', PARAM_INT);
 $compare = required_param('compare', PARAM_INT);
 $comparewith = required_param('comparewith', PARAM_INT);
 
@@ -79,7 +79,7 @@ $wikipage->set_comparison($compare, $comparewith);
 $event = \mod_wiki\event\page_diff_viewed::create(
         array(
             'context' => context_module::instance($cm->id),
-            'objectid' => $pageid,
+            'objectid' => $page->id,
             'other' => array(
                 'comparewith' => $comparewith,
                 'compare' => $compare

@@ -37,7 +37,7 @@ require_once($CFG->dirroot . '/mod/wiki/lib.php');
 require_once($CFG->dirroot . '/mod/wiki/locallib.php');
 require_once($CFG->dirroot . '/mod/wiki/pagelib.php');
 
-$pageid = required_param('pageid', PARAM_TEXT);
+$pageid = required_param('pageid', PARAM_INT);
 $versionid = required_param('versionid', PARAM_INT);
 
 if (!$page = wiki_get_page($pageid)) {
@@ -72,7 +72,7 @@ $wikipage->set_versionid($versionid);
 $event = \mod_wiki\event\page_version_viewed::create(
         array(
             'context' => context_module::instance($cm->id),
-            'objectid' => $pageid,
+            'objectid' => $page->id,
             'other' => array(
                 'versionid' => $versionid
                 )

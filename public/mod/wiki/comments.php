@@ -37,7 +37,7 @@ require_once($CFG->dirroot . '/mod/wiki/lib.php');
 require_once($CFG->dirroot . '/mod/wiki/locallib.php');
 require_once($CFG->dirroot . '/mod/wiki/pagelib.php');
 
-$pageid = required_param('pageid', PARAM_TEXT);
+$pageid = required_param('pageid', PARAM_INT);
 
 if (!$page = wiki_get_page($pageid)) {
     throw new \moodle_exception('incorrectpageid', 'wiki');
@@ -67,7 +67,7 @@ if (!wiki_user_can_view($subwiki, $wiki)) {
 $event = \mod_wiki\event\comments_viewed::create(
         array(
             'context' => context_module::instance($cm->id),
-            'objectid' => $pageid
+            'objectid' => $page->id,
             ));
 $event->add_record_snapshot('wiki_pages', $page);
 $event->add_record_snapshot('wiki', $wiki);

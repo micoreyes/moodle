@@ -37,7 +37,7 @@ require_once($CFG->dirroot . "/mod/wiki/pagelib.php");
 require_once($CFG->dirroot . "/mod/wiki/locallib.php");
 require_once($CFG->dirroot . '/mod/wiki/comments_form.php');
 
-$pageid = required_param('pageid', PARAM_TEXT);
+$pageid = required_param('pageid', PARAM_INT);
 $action = optional_param('action', '', PARAM_ALPHANUMEXT);
 $id = optional_param('id', 0, PARAM_INT);
 $commentid = optional_param('commentid', 0, PARAM_INT);
@@ -93,7 +93,7 @@ if ($action == 'delete') {
     if (empty($newcontent)) {
         $form = new mod_wiki_comments_form();
         if ($form->is_cancelled()) {
-            redirect(new moodle_url('/mod/wiki/comments.php', ['pageid' => (int)$pageid]));
+            redirect(new moodle_url('/mod/wiki/comments.php', ['pageid' => $pageid]));
         }
         $newcomment = $form->get_data();
         $content = $newcomment->entrycomment_editor['text'];

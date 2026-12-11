@@ -145,6 +145,7 @@ final class events_test extends \advanced_testcase {
         // Checking that the event contains the expected values.
         $this->assertInstanceOf('\mod_wiki\event\comments_viewed', $event);
         $this->assertEquals($context, $event->get_context());
+        $this->assertEquals($page->id, $event->get_url()->get_param('pageid'));
     }
 
     /**
